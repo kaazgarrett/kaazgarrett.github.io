@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://kaazgarrett.com/contact.html">
   <title>Contact | Kaaz Garrett</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +34,12 @@
       </div>
     </section>
     <section class="contact-panel" aria-label="Contact information">
-      <div class="contact-photo"><img src="assets/kaaz-portrait.jpg" width="1100" height="1406" alt="Kaaz Garrett"></div>
+      <div class="contact-photo">
+        <picture>
+          <source media="(max-width: 840px)" srcset="assets/kaaz-portrait-mobile.webp" type="image/webp">
+          <img src="assets/kaaz-portrait.jpg" width="1100" height="1406" alt="Kaaz Garrett">
+        </picture>
+      </div>
       <div class="contact-info">
         <h2>Kaaz Garrett</h2>
         <ul>

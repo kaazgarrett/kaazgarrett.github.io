@@ -20,7 +20,7 @@ document.addEventListener('keydown', (event) => {
     menuButton.focus();
   }
 });
-window.matchMedia('(max-width: 720px)').addEventListener('change', closeMenu);
+window.matchMedia('(max-width: 840px)').addEventListener('change', closeMenu);
 document.documentElement.classList.add('menu-ready');
 
 const featured = document.querySelector('.featured-media');
@@ -45,7 +45,5 @@ if (featured) {
   next.addEventListener('click', () => showSlide(current + 1));
   dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
 
-  previous.hidden = false;
-  next.hidden = false;
-  featured.querySelector('.carousel-dots').hidden = false;
+  featured.querySelector('.carousel-controls').hidden = false;
 }

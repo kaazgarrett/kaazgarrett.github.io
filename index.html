@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://kaazgarrett.com/">
   <title>Kaaz Garrett | Connect. Create. Deliver.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -27,7 +27,10 @@
   <main id="main">
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="hero-photo">
-        <img src="assets/kaaz-portrait.jpg" width="1100" height="1406" fetchpriority="high" alt="Kaaz Garrett in a mustard jacket outside a historic stone building">
+        <picture>
+          <source media="(max-width: 840px)" srcset="assets/kaaz-portrait-mobile.webp" type="image/webp">
+          <img src="assets/kaaz-portrait.jpg" width="1100" height="1406" fetchpriority="high" alt="Kaaz Garrett in a mustard jacket outside a historic stone building">
+        </picture>
       </div>
       <div class="hero-content">
         <p class="eyebrow">Global program manager <span>·</span> Creative <span>·</span> Community builder</p>
@@ -95,10 +98,12 @@
           </div>
         </article>
         </div>
-        <div class="carousel-dots" aria-label="Choose a featured story" hidden><button type="button" aria-label="Show feature 1: Survivor Stories: Morowa" aria-pressed="true"></button><button type="button" aria-label="Show feature 2: LGBTQ+ Community in International Development" aria-pressed="false"></button><button type="button" aria-label="Show feature 3: From Laurel Ridge to the United Nations" aria-pressed="false"></button></div>
+        <div class="carousel-controls" hidden>
+          <button class="carousel-arrow previous" type="button" aria-label="Previous featured story"><span aria-hidden="true"></span></button>
+          <div class="carousel-dots" aria-label="Choose a featured story"><button type="button" aria-label="Show feature 1: Survivor Stories: Morowa" aria-pressed="true"></button><button type="button" aria-label="Show feature 2: LGBTQ+ Community in International Development" aria-pressed="false"></button><button type="button" aria-label="Show feature 3: From Laurel Ridge to the United Nations" aria-pressed="false"></button></div>
+          <button class="carousel-arrow next" type="button" aria-label="Next featured story"><span aria-hidden="true"></span></button>
+        </div>
       </div>
-      <button class="carousel-arrow previous" type="button" aria-label="Previous featured story" hidden><span aria-hidden="true"></span></button>
-      <button class="carousel-arrow next" type="button" aria-label="Next featured story" hidden><span aria-hidden="true"></span></button>
     </section>
   </main>
   <footer class="site-footer" id="contact">
