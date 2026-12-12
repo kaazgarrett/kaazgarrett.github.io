@@ -1,7 +1,7 @@
 (() => {
   window.Tally?.loadEmbeds();
 
-  const cardsPerTurn = 60;
+  const cardsPerTurn = 72;
   const progress = document.querySelector('.rolodex-progress');
   const ring = progress.querySelector('.rolodex-dial-segments');
   const count = document.querySelector('#response-count');
@@ -13,8 +13,8 @@
   for (let index = 0; index < cardsPerTurn; index += 1) {
     const segment = document.createElement('span');
     segment.className = 'rolodex-segment';
-    segment.style.setProperty('--angle', `${index * 360 / cardsPerTurn}deg`);
-    segment.style.setProperty('--segment-color', `hsl(289 35% ${49 + index * .58}%)`);
+    segment.style.setProperty('--angle', `${(index + .5) * 360 / cardsPerTurn}deg`);
+    segment.style.setProperty('--segment-color', `hsl(291 36% ${48 + index * .47}%)`);
     segments.push(segment);
   }
   ring.append(...segments);
@@ -39,7 +39,7 @@
     const turn = Math.max(1, Math.ceil(total / cardsPerTurn));
     detail.textContent = turn === 1
       ? 'Each card represents one response.'
-      : `Turn ${turn.toLocaleString()} · 60 responses per turn`;
+      : `Turn ${turn.toLocaleString()} · ${cardsPerTurn} responses per turn`;
   }
 
   function refreshCount() {
@@ -61,7 +61,7 @@
 
     function unavailable() {
       finish();
-      detail.textContent = lastTotal === undefined ? 'Count unavailable' : 'Last confirmed count';
+      detail.textContent = lastTotal === undefined ? 'Waiting for the live count' : 'Last confirmed count';
     }
 
     const timeout = window.setTimeout(unavailable, 8000);
