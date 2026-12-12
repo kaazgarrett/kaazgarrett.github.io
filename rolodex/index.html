@@ -15,10 +15,9 @@
   <link rel="icon" href="/assets/rolodex-icon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/rolodex-icon.png">
   <link rel="stylesheet" href="/styles.css?v=2">
-  <link rel="stylesheet" href="/rolodex/rolodex.css?v=2">
+  <link rel="stylesheet" href="/rolodex/rolodex.css?v=3">
   <script src="/app.js?v=2" defer></script>
-  <script src="https://tally.so/widgets/embed.js" defer></script>
-  <script src="/rolodex/rolodex.js?v=2" defer></script>
+  <script src="/rolodex/rolodex.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,7 +36,7 @@
         <p>What matters to you right now? I’m asking people about their lives, what they’re working toward, and how we might help each other along the way.</p>
         <a class="button" href="#questionnaire">Take the questionnaire<span class="button-arrow" aria-hidden="true">↓</span></a>
       </div>
-      <figure class="rolodex-progress" data-stats-url="">
+      <figure class="rolodex-progress">
         <div class="rolodex-dial">
           <img src="/assets/rolodex-dial-art.webp" width="1254" height="1254" alt="A smiling pill bug with a lavender shell">
           <div class="rolodex-dial-segments" aria-hidden="true"></div>
@@ -51,13 +50,114 @@
     <section class="rolodex-questionnaire" id="questionnaire" aria-labelledby="questionnaire-title">
       <header>
         <h2 id="questionnaire-title">Getting to know you</h2>
-        <p>About 15 minutes. Every question is optional.</p>
+        <p>About 15 minutes. Answer at least one question and skip any others you’d like.</p>
+        <p>Your answers go privately to Kaaz. You can <a href="mailto:kaazgarrett@gmail.com">contact her</a> to update or remove your information.</p>
       </header>
-      <iframe class="rolodex-form" title="Project Rolodex questionnaire"
-        src="https://tally.so/embed/laNRYk?hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-        data-tally-src="https://tally.so/embed/laNRYk?hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-        loading="lazy" width="100%" height="760"></iframe>
-      <p class="rolodex-form-link"><a href="https://tally.so/r/laNRYk">Open the questionnaire directly on Tally</a></p>
+      <form class="rolodex-form" method="post"
+        data-api-url="https://script.google.com/macros/s/AKfycbxUnHQ5Xh2lgG1UFwI5hlxJ782DSnqW-iaCWKH5wpHcUjG7818eDXevmzvV0Iq6YswSjQ/exec">
+        <fieldset>
+          <legend>About you</legend>
+          <div class="rolodex-form-row">
+            <label>What’s your name?<input name="name" autocomplete="name" maxlength="120"></label>
+            <label>How old are you?<input name="age" type="number" min="0" max="130" step="1" inputmode="numeric"></label>
+          </div>
+          <label>Where are you based?<input name="location" maxlength="120"></label>
+          <label>What do you do, and what are some of your interests or passions?<textarea name="interests" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Social connection</legend>
+          <label>How connected do you feel to other people?
+            <select name="connection" aria-describedby="connection-scale">
+              <option value="">Choose a number</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select>
+            <small id="connection-scale">1 = not connected, 10 = very connected</small>
+          </label>
+          <label>What kinds of connections would you like more of in your life?<textarea name="connectionsWanted" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Physical well-being</legend>
+          <label>How physically well do you feel?
+            <select name="physical" aria-describedby="physical-scale">
+              <option value="">Choose a number</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select>
+            <small id="physical-scale">1 = not well, 10 = very well</small>
+          </label>
+          <label>What do you enjoy doing physically, or wish you did more of?<textarea name="activities" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Mental and spiritual well-being</legend>
+          <label>How mentally and spiritually well do you feel?
+            <select name="mental" aria-describedby="mental-scale">
+              <option value="">Choose a number</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select>
+            <small id="mental-scale">1 = not well, 10 = very well</small>
+          </label>
+          <label>What brings you happiness, peace, or purpose?<textarea name="purpose" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Financial and professional well-being</legend>
+          <label>How financially secure do you feel?
+            <select name="financial" aria-describedby="financial-scale">
+              <option value="">Choose a number</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select>
+            <small id="financial-scale">1 = not secure, 10 = very secure</small>
+          </label>
+          <label>What are you working toward financially or professionally?<textarea name="professionalGoals" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Aspirations</legend>
+          <label>One year from now, what are some things you hope to have achieved?<textarea name="aspirations" rows="3" maxlength="2000"></textarea></label>
+          <label>What’s your biggest priority right now?<textarea name="priority" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Mutual support</legend>
+          <label>What skills, expertise, or experiences could you share with others?<textarea name="skills" rows="3" maxlength="2000"></textarea></label>
+          <label>What could you use a little help with?<textarea name="helpWanted" rows="3" maxlength="2000"></textarea></label>
+          <label>Is there anyone in particular, or any type of person, you’d love to meet?<textarea name="introductions" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Staying connected</legend>
+          <label>What’s the best way to stay in touch with you?
+            <input name="contact" maxlength="200" aria-describedby="contact-options">
+            <small id="contact-options">Instagram, phone, or email</small>
+          </label>
+          <label>May I keep a private profile of your responses for Project Rolodex?
+            <select name="profileConsent">
+              <option value="">Skip this question</option><option>Yes</option><option>No</option><option>Let’s discuss first</option>
+            </select>
+          </label>
+          <label>May I use AI tools to analyze your responses and identify potential connections? I’ll ask before making any introductions.
+            <select name="aiConsent">
+              <option value="">Skip this question</option><option>Yes</option><option>No</option><option>Let’s discuss first</option>
+            </select>
+          </label>
+          <label>Would you like a piece of original artwork?
+            <select name="artwork">
+              <option value="">Skip this question</option><option>Yes</option><option>No</option><option>Maybe</option>
+            </select>
+          </label>
+          <label>If you’d like artwork, where can I send it?<textarea name="artworkAddress" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Growing the Rolodex</legend>
+          <label>Who are up to two people you think I should interview for Project Rolodex, and why?<textarea name="referrals" rows="3" maxlength="2000"></textarea></label>
+          <label>Would you be willing to introduce us, or share their Instagram, phone number, or email with their permission?
+            <textarea name="referralContact" rows="3" maxlength="2000" aria-describedby="referral-permission"></textarea>
+            <small id="referral-permission">Please share only contact details they’ve agreed to share.</small>
+          </label>
+        </fieldset>
+        <div hidden><label>Leave this field blank<input name="companyWebsite" autocomplete="off" tabindex="-1"></label></div>
+        <div class="rolodex-form-actions">
+          <button class="button" type="submit" disabled>Send my responses</button>
+          <p id="rolodex-form-status" role="status"></p>
+          <noscript><p>Enable JavaScript to send your responses.</p></noscript>
+        </div>
+      </form>
+      <div class="rolodex-thanks" id="rolodex-thanks" tabindex="-1" hidden>
+        <h3>Thank you for being part of Project Rolodex!</h3>
+        <p>I appreciate you sharing a little of your life with me. I look forward to staying connected and finding ways to support one another.</p>
+        <a href="#response-count">See the updated count</a>
+      </div>
     </section>
   </main>
   <footer class="site-footer rolodex-footer">
