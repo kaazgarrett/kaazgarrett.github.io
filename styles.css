@@ -62,7 +62,7 @@ img { display: block; max-width: 100%; }
 }
 .wordmark-pronouns {
   color: var(--plum);
-  font: 400 .6875rem/1 var(--sans);
+  font: 400 .8125rem/1 var(--sans);
   letter-spacing: normal;
   vertical-align: -.3em;
   white-space: nowrap;
