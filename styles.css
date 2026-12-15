@@ -161,6 +161,8 @@ img { display: block; max-width: 100%; }
   line-height: 1.17;
 }
 .hero-intro a { text-decoration: underline; text-underline-offset: .14em; }
+.hero-intro .email-link { color: #ffbdd2; }
+.hero-intro .linkedin-link { color: #b9ddff; }
 
 .button {
   display: inline-flex;
