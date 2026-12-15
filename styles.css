@@ -55,17 +55,28 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(105deg, #f7f0ec, #f3eae7);
 }
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
   flex: none;
   font-size: clamp(1.85rem, 3.9cqw, 3.5rem);
   line-height: 1;
   letter-spacing: -.025em;
 }
-.wordmark-pronouns {
+.wordmark-details {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding-inline-start: .65rem;
+  border-inline-start: 1px solid var(--border);
   color: var(--plum);
-  font: 400 .8125rem/1 var(--sans);
+  font: 400 .875rem/1.2 var(--sans);
   letter-spacing: normal;
-  vertical-align: -.3em;
   white-space: nowrap;
+}
+.wordmark-pride-flag {
+  width: 1.875rem;
+  height: auto;
 }
 .site-header nav {
   display: flex;
@@ -672,6 +683,11 @@ img { display: block; max-width: 100%; }
     text-align: left;
   }
   .results p { max-width: none; margin: 0; }
+}
+
+@media (max-width: 420px) {
+  .wordmark { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .wordmark-details { padding-inline-start: 0; border-inline-start: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
