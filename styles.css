@@ -154,14 +154,9 @@ img { display: block; max-width: 100%; }
 }
 .hero-intro {
   max-width: 53ch;
-  margin-top: 1.55cqw;
+  margin: 1.55cqw 0 2.25cqw;
   font-size: clamp(1.05rem, 1.86cqw, 1.55rem);
   line-height: 1.17;
-}
-.hero-signature {
-  margin: 1.35cqw 0 2.25cqw;
-  font-size: clamp(1.05rem, 1.8cqw, 1.55rem);
-  font-style: italic;
 }
 
 .button {
@@ -579,8 +574,7 @@ img { display: block; max-width: 100%; }
     text-wrap: balance;
   }
   .hero .brush, .page-hero .brush { width: 6rem; margin-top: .65rem; }
-  .hero-intro { margin-top: .8rem; font-size: max(1.125rem, 1.86cqw); line-height: 1.35; }
-  .hero-signature { margin: .65rem 0 1rem; }
+  .hero-intro { margin: .8rem 0 1rem; font-size: max(1.125rem, 1.86cqw); line-height: 1.35; }
   .button { min-height: 2.75rem; font-size: .75rem; }
   .section-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 1rem 5cqw; }
   .section-card { padding: .9rem .6rem; border-radius: .65rem; }
