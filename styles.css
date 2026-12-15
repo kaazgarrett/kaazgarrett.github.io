@@ -153,11 +153,14 @@ img { display: block; max-width: 100%; }
   transform: rotate(-4deg);
 }
 .hero-intro {
+  display: grid;
+  gap: .7em;
   max-width: 53ch;
   margin: 1.55cqw 0 2.25cqw;
   font-size: clamp(1.05rem, 1.86cqw, 1.55rem);
   line-height: 1.17;
 }
+.hero-intro a { text-decoration: underline; text-underline-offset: .14em; }
 
 .button {
   display: inline-flex;
