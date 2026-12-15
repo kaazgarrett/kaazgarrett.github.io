@@ -60,6 +60,11 @@ img { display: block; max-width: 100%; }
   line-height: 1;
   letter-spacing: -.025em;
 }
+.wordmark-pronouns {
+  color: var(--plum);
+  font: 500 .85rem/1.2 var(--sans);
+  letter-spacing: normal;
+}
 .site-header nav {
   display: flex;
   align-items: center;
@@ -530,6 +535,7 @@ img { display: block; max-width: 100%; }
   .site-shell { width: min(94%, 46rem); }
   .site-header { flex-wrap: wrap; min-height: 3.75rem; padding: .4rem 5cqw; }
   .site-header .wordmark { font-size: clamp(1.5rem, 7.5cqw, 2.35rem); }
+  .wordmark-pronouns { display: block; margin-bottom: .15rem; }
   .site-header nav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
